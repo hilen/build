@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from mac import _info_plist, bundle
+from shared.dock import hidden_of
 from shared.open_files import types_of
 from shared.release import Release
 
@@ -11,7 +12,7 @@ if TYPE_CHECKING:
     import pytest
 
 
-def _release(open_file_types: tuple[str, ...] = ()) -> Release:
+def _release(open_file_types: tuple[str, ...] = (), *, dock_hidden: bool = False) -> Release:
     return Release(
         name="my-app",
         bin="my-app",
@@ -28,6 +29,7 @@ def _release(open_file_types: tuple[str, ...] = ()) -> Release:
         bluetooth_usage=None,
         speech_usage=None,
         open_file_types=open_file_types,
+        dock_hidden=dock_hidden,
     )
 
 
@@ -59,3 +61,14 @@ def test_an_app_with_no_file_types_has_no_document_types():
 def test_the_table_gives_the_types():
     assert types_of('[open_files]\ntypes = ["public.movie"]\n') == ("public.movie",)
     assert types_of('project_name = "x"\n') == ()
+
+
+def test_a_menu_bar_app_starts_with_no_dock_icon():
+    assert "<key>LSUIElement</key><true/>" in _info_plist(_release(dock_hidden=True))
+    assert "LSUIElement" not in _info_plist(_release())
+
+
+def test_the_mac_table_hides_the_dock():
+    assert hidden_of("[mac]\ndock = false\n")
+    assert not hidden_of("[mac]\ndock = true\n")
+    assert not hidden_of('project_name = "x"\n')

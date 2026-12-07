@@ -15,7 +15,7 @@ from mac import bundle
 from shared.release import Release
 from shared.util import bail, run_main
 
-from shared import bluetooth, camera, links, open_files, speech, toml
+from shared import bluetooth, camera, dock, links, open_files, speech, toml
 
 _LSREGISTER: Final = (
     "/System/Library/Frameworks/CoreServices.framework/Frameworks/"
@@ -47,6 +47,7 @@ def _read(text: str) -> Release:
         bluetooth_usage=bluetooth.usage_of(text),
         speech_usage=speech.usage_of(text),
         open_file_types=open_files.types_of(text),
+        dock_hidden=dock.hidden_of(text),
     )
 
 
