@@ -137,26 +137,37 @@ def _notarize_app(app: str):
 
 
 def _make_dmg(r: Release, app: str, dmg: str):
-    staging = "target/release/bundle/dmg"
-    shutil.rmtree(staging, ignore_errors=True)
-    Path(staging).mkdir(parents=True)
-    run(f'cp -R "{app}" {staging}/')
-    run(f"ln -s /Applications {staging}/Applications")
+    work = Path("target/release/bundle/dmg").resolve()
+    shutil.rmtree(work, ignore_errors=True)
+    mount = work / "mount"
+    mount.mkdir(parents=True)
+    image = work / "image.dmg"
     Path(dmg).unlink(missing_ok=True)
     # Left to itself hdiutil sizes the image from the folder, and now and then its
     # guess is too small: `create failed - No space left on device`, on a disk with
-    # 431 GB free, at blackforge v0.2.6. So the size is given, the folder plus a
+    # 431 GB free, at blackforge v0.2.6. So the size is given, the app plus a
     # third. The UDZO format packs the free space away.
-    used = capture(f"du -sk {staging}")
+    used = capture(f'du -sk "{app}"')
     try:
         kb = int(used.split()[0])
     except ValueError, IndexError:
-        bail(f"du gave no size for {staging}: {used}")
+        bail(f"du gave no size for {app}: {used}")
     mb = kb // _KIB * 4 // 3 + 32
-    run(
-        f'hdiutil create -size {mb}m -volname "{r.name}" -srcfolder {staging} -ov -format UDZO '
-        f'"{dmg}"'
-    )
+    # The image is filled at a mount folder of its own. A path in /Volumes is
+    # shared by the whole mac: a volume of the same name takes it, and the app
+    # protection of macOS can refuse to create an app there.
+    run(f'hdiutil create -size {mb}m -fs APFS -volname "{r.name}" -ov "{image}"')
+    run(f'hdiutil attach -nobrowse -noverify -noautoopen -mountpoint "{mount}" "{image}"')
+    try:
+        run(f'cp -R "{app}" "{mount}/"')
+        run(f'ln -s /Applications "{mount}/Applications"')
+        # macOS writes its event log into a volume mounted to write, the old dmg
+        # had none.
+        shutil.rmtree(mount / ".fseventsd", ignore_errors=True)
+    finally:
+        run(f'hdiutil detach "{mount}"')
+    run(f'hdiutil convert "{image}" -format UDZO -ov -o "{dmg}"')
+    shutil.rmtree(work)
 
 
 def _lipo(r: Release, binary: str, arch: str, name: str) -> str:
