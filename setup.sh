@@ -11,7 +11,7 @@ pkg() { pkg-config --exists "$1" 2>/dev/null; }
 
 deps_present() {
 	have cc && have cmake && have git && have pkg-config && have zenity \
-		&& pkg openssl && pkg alsa && pkg x11 \
+		&& pkg openssl && pkg alsa && pkg x11 && pkg wayland-client \
 		&& pkg xcb-present && pkg xcb-dri3 && pkg x11-xcb && pkg xshmfence \
 		&& have ninja && have bison && have flex && have glslangValidator \
 		&& have pipx && python3 -c 'import mako, packaging' 2>/dev/null \
@@ -32,7 +32,7 @@ install_system() {
 	if have apt-get; then
 		$SUDO apt-get update
 		$SUDO apt-get install -y build-essential git cmake pkg-config \
-			libssl-dev xorg-dev libasound2-dev libxkbcommon-x11-0 \
+			libssl-dev xorg-dev libasound2-dev libwayland-dev libxkbcommon-x11-0 \
 			libx11-xcb-dev libxcb-dri3-dev libxcb-present-dev \
 			libxcb-randr0-dev libxcb-shm0-dev libxcb-sync-dev \
 			libxcb-xfixes0-dev libxcb-keysyms1-dev libxcb-glx0-dev \
