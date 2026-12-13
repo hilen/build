@@ -32,12 +32,13 @@ def _script(r: Release, targets: Sequence[tuple[str, str]]) -> str:
     lines = ["set -euo pipefail", "rustup component add rust-src"]
     # The installer registers the url scheme of the app when it has one.
     scheme = "" if r.link_scheme is None else f"-DSCHEME={r.link_scheme} "
+    install = r.windows.nsis_defines()
     for arch, triple in targets:
         lines += [
             f"rustup target add {triple}",
             f"cargo xwin build --locked --release -p {r.name} --bin {r.bin} --target {triple}",
             (
-                f"makensis {scheme}-DNAME={r.name} -DVERSION={r.version} "
+                f"makensis {scheme}{install}-DNAME={r.name} -DVERSION={r.version} "
                 f"-DEXE={_RELEASE}/{triple}/release/{r.bin}.exe "
                 "-DICON=/work/apps/app/assets/icon.ico "
                 f"-DOUTPUT={_OUT}/{r.name}-{arch}-setup.exe build/release/installer.nsi"

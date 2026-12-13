@@ -1,4 +1,5 @@
 from shared.release import Release
+from shared.windows_install import install_of
 
 from shared import manifest
 
@@ -19,6 +20,7 @@ _RELEASE = Release(
     speech_usage=None,
     open_file_types=(),
     dock_hidden=False,
+    windows=install_of(""),
 )
 
 _META = '{"size": 12, "sha256": "ab", "sig": "cd"}'

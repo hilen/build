@@ -7,6 +7,7 @@ from mac import _info_plist, bundle
 from shared.dock import hidden_of
 from shared.open_files import types_of
 from shared.release import Release
+from shared.windows_install import install_of
 
 if TYPE_CHECKING:
     import pytest
@@ -30,6 +31,7 @@ def _release(open_file_types: tuple[str, ...] = (), *, dock_hidden: bool = False
         speech_usage=None,
         open_file_types=open_file_types,
         dock_hidden=dock_hidden,
+        windows=install_of(""),
     )
 
 

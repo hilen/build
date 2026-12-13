@@ -10,7 +10,18 @@ from typing import TYPE_CHECKING, Final
 
 import msgspec
 
-from shared import bluetooth, camera, cargo, config, dock, links, open_files, speech, toml
+from shared import (
+    bluetooth,
+    camera,
+    cargo,
+    config,
+    dock,
+    links,
+    open_files,
+    speech,
+    toml,
+    windows_install,
+)
 from shared.run import run
 from shared.util import ScriptError, bail
 
@@ -74,6 +85,8 @@ class Release:
     open_file_types: tuple[str, ...]
     # `dock = false` of the `[mac]` table, the bundle starts with no Dock icon
     dock_hidden: bool
+    # the `[windows]` table, how the Windows installer installs the app
+    windows: windows_install.WindowsInstall
 
     # `kukareker-0.2.0-mac-universal.dmg` style names.
     def artifact(self, suffix: str) -> str:
@@ -171,4 +184,5 @@ def read() -> Release:
         speech_usage=speech.usage_of(text),
         open_file_types=open_files.types_of(text),
         dock_hidden=dock.hidden_of(text),
+        windows=windows_install.install_of(text),
     )
