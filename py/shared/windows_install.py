@@ -7,7 +7,6 @@
 # install is for 1 user.
 
 import re
-import shlex
 from dataclasses import dataclass
 from typing import Final
 
@@ -18,6 +17,8 @@ from shared.util import ScriptError
 
 _SERVICE_NAME: Final = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 _ENV: Final = re.compile(r"[A-Z][A-Z0-9_]*=[A-Za-z0-9_.-]+")
+# No quote, `$` or backslash, the title goes into the lane script in double quotes.
+_TITLE: Final = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]*")
 
 
 class _Service(msgspec.Struct, frozen=True, forbid_unknown_fields=True):
@@ -49,7 +50,8 @@ class WindowsInstall:
     start_at_login: bool
     service: Service | None
 
-    # The defines of `installer.nsi`, quoted for a shell line.
+    # The defines of `installer.nsi`, for a line of the lane script. That script
+    # runs inside `bash -c '...'`, so a single quote here would end it.
     def nsis_defines(self) -> str:
         defines: list[str] = []
         if self.per_machine:
@@ -62,7 +64,7 @@ class WindowsInstall:
                 f"-DSERVICE_TITLE={self.service.title}",
                 f"-DSERVICE_ENV={self.service.env}",
             ]
-        return "".join(f"{shlex.quote(define)} " for define in defines)
+        return "".join(f'"{define}" ' for define in defines)
 
 
 _PER_USER: Final = WindowsInstall(per_machine=False, start_at_login=False, service=None)
@@ -81,8 +83,11 @@ def install_of(hilen_toml: str) -> WindowsInstall:
         if _SERVICE_NAME.fullmatch(found.name) is None:
             msg = f"[windows.service] name {found.name!r} must be letters and digits"
             raise ScriptError(msg)
-        if not found.title.strip() or '"' in found.title:
-            msg = "[windows.service] title must be a text with no double quote"
+        if _TITLE.fullmatch(found.title) is None:
+            msg = (
+                f"[windows.service] title {found.title!r} must be letters, digits, "
+                "spaces, dots, dashes or underscores"
+            )
             raise ScriptError(msg)
         if _ENV.fullmatch(found.env) is None:
             msg = f"[windows.service] env {found.env!r} must be 1 NAME=value with no space"
