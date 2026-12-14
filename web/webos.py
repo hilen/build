@@ -146,6 +146,9 @@ def _build_dist(app: Webos, *, dev: bool):
         cargo_config = ""
     tokio = "--cfg tokio_unstable " if "tokio_unstable" in cargo_config else ""
     default_features = "" if app.default_features else " --no-default-features"
+    # The remote of a TV walks the views with the key focus ring, which hilen
+    # builds only with its `tv` feature.
+    tv = ",hilen/tv"
     # A packaged app opens from a file:// address, where links that start at `/`
     # point at the root of the TV file system.
     public_url = " --public-url ./" if app.packaged else ""
@@ -172,7 +175,7 @@ def _build_dist(app: Webos, *, dev: bool):
             "CARGO_UNSTABLE_BUILD_STD=std,panic_abort "
             f"CARGO_PROFILE_DEPLOY_WASM_OPT_LEVEL=z {inspect_url}"
             f"trunk build {page} --release --cargo-profile deploy-wasm --no-sri{public_url} "
-            f"--features {app.features}{inspect}{default_features}"
+            f"--features {app.features}{tv}{inspect}{default_features}"
         )
     finally:
         if app.packaged:
