@@ -93,7 +93,7 @@ def build_release(cargo_args: Sequence[str]) -> str:
     binary = f"target/release/{binary_name(Path(), app.app_name)}"
     key = secrets.session_key(app)
     if key is None:
-        print("no infisical_project in hilen.toml, the build uses the development session key")
+        print("no infisical_project in te.toml, the build uses the development session key")
     else:
         # Read by the build here, and by the output mask.
         os.environ[SESSION_KEY_ENV] = key

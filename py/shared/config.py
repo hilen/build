@@ -1,4 +1,4 @@
-# The single source for project naming. hilen-mobile reads the same hilen.toml
+# The single source for project naming. hilen-mobile reads the same te.toml
 # when it makes the mobile projects and derives the same casings from
 # project_name, so these must match what it makes, or the paths the generated
 # Xcode project uses do not line up.
@@ -62,7 +62,7 @@ class Config:
 
 
 # Splits a name into lowercase words on dashes, underscores and camel humps, so
-# the casing works whatever style hilen.toml uses.
+# the casing works whatever style te.toml uses.
 def words(name: str) -> list[str]:
     spaced: list[str] = []
     previous_lower = False
@@ -82,11 +82,11 @@ def read() -> Config:
 
 
 def parse(text: str) -> Config:
-    found = toml.decode(text, _Toml, "hilen.toml")
+    found = toml.decode(text, _Toml, "te.toml")
     if found.project_name is None:
-        bail("project_name not found in hilen.toml")
+        bail("project_name not found in te.toml")
     if found.bundle_id is None:
-        bail("bundle_id not found in hilen.toml")
+        bail("bundle_id not found in te.toml")
     parts = words(found.project_name)
     return Config(
         app_name="-".join(parts),

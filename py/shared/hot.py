@@ -54,7 +54,7 @@ _POINTER: Final = "current"
 _STARTED: Final = "started"
 # The source an app takes the engine from. A library that must carry the engine
 # of a folder on disk is built with this source pointed there.
-_ENGINE_GIT: Final = "https://github.com/hilen/hilen.git"
+_ENGINE_GIT: Final = "https://github.com/hilen/test-engine.git"
 # The lock file of an app is put aside here while the engine of a folder is
 # built in, so the build leaves the repo of the app as it was.
 _KEPT_LOCK: Final = "target/hot-Cargo.lock"

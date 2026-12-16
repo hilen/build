@@ -1,4 +1,4 @@
-# The `[speech] usage` table of hilen.toml, for an app on the `speech` feature of
+# The `[speech] usage` table of te.toml, for an app on the `speech` feature of
 # hilen. iOS and a packaged Mac app show `usage` when the app asks for the
 # microphone, and stop an app that asks with no text. The table holds 1 line,
 # like `usage = "Turns what you say into the text of a prompt."`.
@@ -32,7 +32,7 @@ def usage_of(hilen_toml: str) -> str | None:
         return None
     usage = table.usage.strip()
     if not usage:
-        bail("usage of [speech] in hilen.toml is empty, the system shows it to the user")
+        bail("usage of [speech] in te.toml is empty, the system shows it to the user")
     return usage
 
 

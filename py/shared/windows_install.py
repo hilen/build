@@ -1,4 +1,4 @@
-# The `[windows]` table of hilen.toml. `per_machine = true` installs the app for
+# The `[windows]` table of te.toml. `per_machine = true` installs the app for
 # every account of the computer into Program Files, with 1 admin prompt. Then
 # `start_at_login = true` starts the app at the sign in of every account, and a
 # `[windows.service]` table also installs the exe as a service of SYSTEM. The
@@ -75,7 +75,7 @@ def install_of(hilen_toml: str) -> WindowsInstall:
     if table is None:
         return _PER_USER
     if not table.per_machine and (table.start_at_login or table.service is not None):
-        msg = "[windows] in hilen.toml: a service and start_at_login need per_machine = true"
+        msg = "[windows] in te.toml: a service and start_at_login need per_machine = true"
         raise ScriptError(msg)
     service = None
     if table.service is not None:

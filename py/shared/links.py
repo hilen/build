@@ -1,4 +1,4 @@
-# The url scheme of the `[links]` table of hilen.toml, which the desktop
+# The url scheme of the `[links]` table of te.toml, which the desktop
 # packaging registers with the system. A click on a link of the scheme, like
 # `shopping://invite/x7k2`, then starts the app with the link, and the engine
 # gives it to the app, see `system::Links` in hilen. The domains of the table
@@ -36,15 +36,15 @@ def scheme_of(hilen_toml: str) -> str | None:
     scheme = found.links.scheme
     if scheme is None:
         if found.project_name is None:
-            bail("project_name not found in hilen.toml")
+            bail("project_name not found in te.toml")
         scheme = found.project_name.lower().replace("_", "-")
     if not _valid(scheme):
         bail(
-            f'the link scheme "{scheme}" in hilen.toml must start with a small letter and have '
+            f'the link scheme "{scheme}" in te.toml must start with a small letter and have '
             "only small letters, digits, +, - and ."
         )
     if scheme in {"http", "https", "file"}:
-        bail(f'the link scheme "{scheme}" in hilen.toml belongs to the system')
+        bail(f'the link scheme "{scheme}" in te.toml belongs to the system')
     return scheme
 
 

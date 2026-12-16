@@ -30,7 +30,7 @@ _DIR: Final = "target/hot/swap"
 # The same for an Apple TV, both simulators can run at the same time.
 _TV_DIR: Final = "target/hot/tv/swap"
 _STATE: Final = "state.json"
-_PROJECT_FILE: Final = "hilen.toml"
+_PROJECT_FILE: Final = "te.toml"
 # An app that just started still draws its first frames and loads its first
 # data, the numbers of the process are read after that.
 _SETTLE: Final = 3.0
@@ -41,7 +41,7 @@ _DEVICE_EXECUTABLE: Final = "Hilen"
 class App(msgspec.Struct, frozen=True):
     # The cargo package, also the name `to` takes.
     name: str
-    # The repo of the app, the folder with its `hilen.toml` and `assets`.
+    # The repo of the app, the folder with its `te.toml` and `assets`.
     root: str
 
     # The app whose crate is in `folder`.

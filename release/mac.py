@@ -2,7 +2,7 @@
 
 # The mac release: the binary, the .app bundle, Developer ID signing,
 # notarization and the dmg. The binary is universal unless `mac_targets` in the
-# [release] table of hilen.toml names 1 target, <arch> is then `arm64` or `x64`.
+# [release] table of te.toml names 1 target, <arch> is then `arm64` or `x64`.
 # A local run without the Apple secrets still makes an unsigned dmg to test the
 # bundle with, but in CI a missing APPLE_SIGNING_IDENTITY fails the build, so an
 # unsigned release can never ship silently. Outputs in dist/:

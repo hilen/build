@@ -1,4 +1,4 @@
-# The file types of the `[open_files]` table of hilen.toml, which the Mac
+# The file types of the `[open_files]` table of te.toml, which the Mac
 # packaging registers with the system. The app then shows in Open With for such
 # a file, and the engine gives the path to the app, see `system::OpenFiles` in
 # hilen. The rank Alternate keeps the default app of the user as it is.

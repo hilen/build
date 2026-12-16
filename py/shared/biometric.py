@@ -1,4 +1,4 @@
-# The `[biometric]` table of hilen.toml, for an app on the `biometric` feature of
+# The `[biometric]` table of te.toml, for an app on the `biometric` feature of
 # hilen. `usage` is the text an iPhone or an iPad shows when the app asks for Face
 # ID, the iOS build writes it into the app. Touch ID and a Mac need no text. The
 # table holds 1 line, like `usage = "Face ID confirms each payment you send."`.
@@ -30,7 +30,7 @@ def usage_of(hilen_toml: str) -> str | None:
     usage = table.usage.strip()
     if not usage:
         bail(
-            "usage of [biometric] in hilen.toml is empty, iOS shows it when it asks the user "
+            "usage of [biometric] in te.toml is empty, iOS shows it when it asks the user "
             "for Face ID"
         )
     return usage

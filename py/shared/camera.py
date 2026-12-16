@@ -1,4 +1,4 @@
-# The `[camera]` table of hilen.toml. `usage` is the text iOS and a packaged Mac
+# The `[camera]` table of te.toml. `usage` is the text iOS and a packaged Mac
 # app show when the app asks for the camera, the builds write it into the app.
 # An Android app gets the camera permission in its manifest. With no table the
 # app never asks, see `camera` in hilen. The table holds 1 line, like
@@ -36,7 +36,7 @@ def usage_of(hilen_toml: str) -> str | None:
         return None
     usage = table.usage.strip()
     if not usage:
-        bail("usage of [camera] in hilen.toml is empty, the system shows it to the user")
+        bail("usage of [camera] in te.toml is empty, the system shows it to the user")
     return usage
 
 

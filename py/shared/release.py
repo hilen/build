@@ -1,6 +1,6 @@
 # What the desktop release scripts need. The package comes from project_name in
-# hilen.toml, its version and binary name from cargo metadata, the rest from the
-# `[release]` table of hilen.toml. Asking cargo keeps this right for a
+# te.toml, its version and binary name from cargo metadata, the rest from the
+# `[release]` table of te.toml. Asking cargo keeps this right for a
 # workspace, where the version sits in `[workspace.package]` and the window app
 # binary can carry another name than its package.
 
@@ -103,7 +103,7 @@ class Release:
             case ("x86_64-apple-darwin",):
                 return "x64"
             case other:
-                msg = f"mac_targets in hilen.toml must name 1 or 2 mac targets, got {list(other)}"
+                msg = f"mac_targets in te.toml must name 1 or 2 mac targets, got {list(other)}"
                 raise ScriptError(msg)
 
     # Signs `files` for the updater, nothing for an app without it.
@@ -160,10 +160,10 @@ def read() -> Release:
     daemons = tuple(
         Daemon(p.name, pick_bin(p), p.version)
         for p in (
-            _package(found, name, "listed in daemons of hilen.toml") for name in table.daemons
+            _package(found, name, "listed in daemons of te.toml") for name in table.daemons
         )
     )
-    package = _package(found, app.app_name, "the project_name of hilen.toml")
+    package = _package(found, app.app_name, "the project_name of te.toml")
     name = package.name
     return Release(
         name=name,

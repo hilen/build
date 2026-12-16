@@ -21,8 +21,8 @@ def test_the_middle_pixel_of_a_bmp_is_read():
 
 
 def test_the_engine_folder_is_named_from_the_repo_of_an_app():
-    assert os.path.relpath(Path("/dev/hilen/hilen"), Path("/dev/apps/skaityk")) == (
-        "../../hilen/hilen"
+    assert os.path.relpath(Path("/dev/test-engine/hilen"), Path("/dev/apps/skaityk")) == (
+        "../../test-engine/hilen"
     )
 
 

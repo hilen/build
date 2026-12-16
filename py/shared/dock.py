@@ -1,4 +1,4 @@
-# The `[mac]` table of hilen.toml. `dock = false` marks an app that lives only in
+# The `[mac]` table of te.toml. `dock = false` marks an app that lives only in
 # the menu bar, like one whose `App::tray_only` is true. The Mac packaging then
 # writes `LSUIElement` into the bundle, so the system starts the app with no Dock
 # icon before any code of the app runs. The engine hides the icon too, but only

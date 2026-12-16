@@ -1,6 +1,6 @@
 # What the LG webOS build needs. The package comes from project_name in
-# hilen.toml, its folder and version from cargo metadata, the rest from the
-# `[webos]` table of hilen.toml, every key of it optional:
+# te.toml, its folder and version from cargo metadata, the rest from the
+# `[webos]` table of te.toml, every key of it optional:
 #
 #   url               where the TV loads the app from
 #   title             the name on the TV, project_name when left out
@@ -58,7 +58,7 @@ def read() -> Webos:
     table = toml.decode(toml.read_text(), _Toml, "[webos] table").webos
     package = cargo.find(cargo.packages(), app.app_name)
     if package is None:
-        bail(f"no cargo package named {app.app_name}, the project_name of hilen.toml")
+        bail(f"no cargo package named {app.app_name}, the project_name of te.toml")
     return Webos(
         name=package.name,
         crate_dir=str(Path(package.manifest_path).parent),

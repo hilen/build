@@ -1,4 +1,4 @@
-# The `[local_network]` table of hilen.toml, for an app that finds devices on
+# The `[local_network]` table of te.toml, for an app that finds devices on
 # the local network with `discovery::ServiceBrowser` of hilen. It holds the
 # service types, like `services = ["_turnscan._tcp"]`, and the text the system
 # shows, like `usage = "Turnscan finds its turntable boards on your Wi-Fi."`.
@@ -47,15 +47,15 @@ def _is_service_type(text: str) -> bool:
 
 def check(network: LocalNetwork) -> LocalNetwork:
     if not network.services:
-        bail("services of [local_network] in hilen.toml names no service type")
+        bail("services of [local_network] in te.toml names no service type")
     for service in network.services:
         if not _is_service_type(service):
             bail(
-                f'"{service}" in services of [local_network] in hilen.toml is no service type, '
+                f'"{service}" in services of [local_network] in te.toml is no service type, '
                 'write it like "_turnscan._tcp"'
             )
     if not network.usage.strip():
-        bail("usage of [local_network] in hilen.toml is empty, the system shows it to the user")
+        bail("usage of [local_network] in te.toml is empty, the system shows it to the user")
     return network
 
 

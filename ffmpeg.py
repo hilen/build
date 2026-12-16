@@ -27,7 +27,7 @@ _VERSION: Final = "9.0"
 _DAV1D: Final = "1.5.4"
 # The oldest iOS the engine runs on, see docs/ios.md in hilen.
 _IOS_MINIMUM: Final = "12.0"
-# The oldest tvOS, the default of `tvos_minimum_version` in hilen.toml.
+# The oldest tvOS, the default of `tvos_minimum_version` in te.toml.
 _TVOS_MINIMUM: Final = "15.0"
 
 _FLAGS: Final = (

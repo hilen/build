@@ -1,4 +1,4 @@
-# The `[bluetooth]` table of hilen.toml, for an app on the `bluetooth` feature of
+# The `[bluetooth]` table of te.toml, for an app on the `bluetooth` feature of
 # hilen. macOS shows `usage` when it asks the user for Bluetooth, and it ends an
 # app bundle that uses Bluetooth with no such text. `hilen-mobile` writes the
 # same table into the phone projects.
@@ -25,7 +25,7 @@ def usage_of(hilen_toml: str) -> str | None:
         return None
     if not table.usage.strip():
         bail(
-            "usage of [bluetooth] in hilen.toml is empty, macOS shows it when it asks the user "
+            "usage of [bluetooth] in te.toml is empty, macOS shows it when it asks the user "
             "for Bluetooth"
         )
     return table.usage

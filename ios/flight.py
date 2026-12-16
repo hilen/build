@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run -q --no-dev
 
 # Builds, archives, exports and uploads the iOS app to App Store Connect, `make
-# fly`, then the tvOS app too when hilen.toml says `tvos = true`.
+# fly`, then the tvOS app too when te.toml says `tvos = true`.
 
 import os
 

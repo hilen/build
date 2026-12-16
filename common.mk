@@ -48,7 +48,7 @@ android-emu:
 
 # An LG webOS TV. `webos-dist` builds the wasm dist an old TV browser can
 # load, `webos` also packs the hosted app, an .ipk that loads the dist from
-# the `url` of the [webos] table of hilen.toml. See hilen docs/webos.md.
+# the `url` of the [webos] table of te.toml. See hilen docs/webos.md.
 webos:
 	uv run -q --no-dev ./build/web/webos.py
 
@@ -65,7 +65,7 @@ test:
 	echo debug test: OK
 
 # Uploads the iOS build to TestFlight, and the tvOS build after it when
-# hilen.toml has `tvos = true`.
+# te.toml has `tvos = true`.
 fly:
 	uv run -q --no-dev ./build/ios/flight.py
 
@@ -91,7 +91,7 @@ setup:
 
 # Desktop release. `make patch` or `make minor` tags and pushes, CI builds
 # from the tag with the release-* targets, one platform per runner. Every
-# script reads Cargo.toml and the [release] table of hilen.toml.
+# script reads Cargo.toml and the [release] table of te.toml.
 patch:
 	uv run -q --no-dev ./build/release/tag.py patch
 

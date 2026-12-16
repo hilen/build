@@ -4,7 +4,7 @@ name: release
 # on a `v*` tag. One platform per runner. Every build step is a Python script
 # under build/release/ of the app's build submodule, this file only wires the
 # runners, the secrets and the upload together. Where the files go comes from
-# the [release] table of the app's hilen.toml. Every upload goes through the
+# the [release] table of the app's te.toml. Every upload goes through the
 # upload door of beekeeper with the UPLOAD_TOKEN of the app, see
 # build/release/door.sh. No job logs into a node.
 
@@ -16,7 +16,7 @@ on:
         type: string
         required: true
       mac:
-        description: Build the mac release. Its targets are mac_targets in hilen.toml.
+        description: Build the mac release. Its targets are mac_targets in te.toml.
         type: boolean
         default: true
       windows:

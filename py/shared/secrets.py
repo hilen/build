@@ -17,7 +17,7 @@ SESSION_KEY_ENV: Final = "HILEN_SESSION_KEY"
 
 
 # The key from the environment, set by with-secrets.sh, or else from the
-# Infisical project that hilen.toml names. None when neither is there, an app
+# Infisical project that te.toml names. None when neither is there, an app
 # with no login needs no key.
 def session_key(config: Config) -> str | None:
     key = os.environ.get(SESSION_KEY_ENV, "")

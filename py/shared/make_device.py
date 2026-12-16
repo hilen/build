@@ -19,7 +19,7 @@ _ENGINE_CRATE: Final = "hilen/Cargo.toml"
 
 
 # The engine repo on disk: the one `HILEN_REPO` names, the app itself, or a
-# folder `hilen` next to a folder above the app, like `~/dev/hilen` for
+# folder `test-engine` next to a folder above the app, like `~/dev/test-engine` for
 # `~/dev/apps/game`.
 def engine_repo(app: Path) -> Path:
     named = os.environ.get(_ENGINE_ENV)
@@ -30,10 +30,10 @@ def engine_repo(app: Path) -> Path:
     if (app / _ENGINE_CRATE).is_file():
         return app
     found = next(
-        (d / "hilen" for d in app.parents if (d / "hilen" / _ENGINE_CRATE).is_file()), None
+        (d / "test-engine" for d in app.parents if (d / "test-engine" / _ENGINE_CRATE).is_file()), None
     )
     if found is None:
-        bail(f"no hilen repo found above {app}, name it with {_ENGINE_ENV}")
+        bail(f"no test-engine repo found above {app}, name it with {_ENGINE_ENV}")
     return found
 
 

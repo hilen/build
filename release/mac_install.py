@@ -3,7 +3,7 @@
 # look at what only a bundle has, like the icon in Finder and Open With. It is
 # signed for this machine only, a release goes through mac.py. Run it from the
 # app folder after the binary is in target/release, like after `far get`. It
-# reads hilen.toml and not cargo, a machine that only runs apps has no cargo.
+# reads te.toml and not cargo, a machine that only runs apps has no cargo.
 
 import shutil
 import subprocess
@@ -30,7 +30,7 @@ class _App(msgspec.Struct, frozen=True):
 
 
 def _read(text: str) -> Release:
-    app = toml.decode(text, _App, "hilen.toml")
+    app = toml.decode(text, _App, "te.toml")
     return Release(
         name=app.project_name,
         bin=app.project_name,
@@ -53,7 +53,7 @@ def _read(text: str) -> Release:
 
 
 def main() -> int:
-    r = _read(Path("hilen.toml").read_text(encoding="utf-8"))
+    r = _read(Path("te.toml").read_text(encoding="utf-8"))
     binary = Path("target/release") / r.name
     if not binary.is_file():
         bail(f"{binary} is not built")

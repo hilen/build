@@ -37,10 +37,10 @@ def test_the_engine_repo_is_found_above_an_app(tmp_path: Path, monkeypatch: pyte
     monkeypatch.delenv("HILEN_REPO", raising=False)
     app = tmp_path / "apps/game"
     app.mkdir(parents=True)
-    (tmp_path / "hilen/hilen").mkdir(parents=True)
-    (tmp_path / "hilen/hilen/Cargo.toml").write_text("")
-    assert engine_repo(app) == tmp_path / "hilen"
-    assert engine_repo(tmp_path / "hilen") == tmp_path / "hilen"
+    (tmp_path / "test-engine/hilen").mkdir(parents=True)
+    (tmp_path / "test-engine/hilen/Cargo.toml").write_text("")
+    assert engine_repo(app) == tmp_path / "test-engine"
+    assert engine_repo(tmp_path / "test-engine") == tmp_path / "test-engine"
 
 
 def test_a_holder_goes_through_its_file():
@@ -70,7 +70,7 @@ def test_the_same_session_is_the_same_agent():
 def test_an_app_is_found_from_the_folder_of_its_crate(tmp_path: Path):
     crate = tmp_path / "crates/game"
     crate.mkdir(parents=True)
-    (tmp_path / "hilen.toml").write_text('project_name = "game"')
+    (tmp_path / "te.toml").write_text('project_name = "game"')
     (crate / "Cargo.toml").write_text('[package]\nname = "the-game"')
     app = App.find(str(crate))
     assert app.name == "the-game"
@@ -81,7 +81,7 @@ def test_an_app_is_found_from_the_folder_of_its_crate(tmp_path: Path):
 # crate in a folder of its own, like turnscan.
 def test_a_workspace_root_names_the_app_by_its_default_member(tmp_path: Path):
     (tmp_path / "app").mkdir()
-    (tmp_path / "hilen.toml").write_text('project_name = "game"')
+    (tmp_path / "te.toml").write_text('project_name = "game"')
     (tmp_path / "Cargo.toml").write_text(
         '[workspace]\nmembers = ["app", "crates/sim"]\ndefault-members = ["app"]'
     )
