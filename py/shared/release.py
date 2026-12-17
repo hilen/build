@@ -44,6 +44,7 @@ class Daemon:
     # the binary target of that package, the file name cargo builds
     bin: str
     version: str
+    identifier: str
 
     # `banda-daemon-0.2.0-macos-universal` style names.
     def artifact(self, suffix: str) -> str:
@@ -144,6 +145,14 @@ def pick_bin(package: Package) -> str:
     raise ScriptError(msg)
 
 
+# macOS keeps the Screen Recording and Accessibility grants of a bare binary only
+# while its identifier stays the same. Without one, codesign takes the file name,
+# and the lipo output carries the arch word, like `banda-daemon-universal`.
+# `banda-daemon` of `vladas.banda` is `vladas.banda.daemon`.
+def daemon_identifier(bundle_id: str, app_name: str, daemon: str) -> str:
+    return f"{bundle_id}.{daemon.removeprefix(f'{app_name}-')}"
+
+
 def _package(found: tuple[Package, ...], name: str, why: str) -> Package:
     package = cargo.find(found, name)
     if package is None:
@@ -158,10 +167,13 @@ def read() -> Release:
     table = toml.decode(text, _Toml, "[release] table").release
     found = cargo.packages()
     daemons = tuple(
-        Daemon(p.name, pick_bin(p), p.version)
-        for p in (
-            _package(found, name, "listed in daemons of te.toml") for name in table.daemons
+        Daemon(
+            p.name,
+            pick_bin(p),
+            p.version,
+            daemon_identifier(app.bundle_id, app.app_name, p.name),
         )
+        for p in (_package(found, name, "listed in daemons of te.toml") for name in table.daemons)
     )
     package = _package(found, app.app_name, "the project_name of te.toml")
     name = package.name

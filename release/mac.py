@@ -189,7 +189,10 @@ def _daemons(r: Release, arch: str, signing: str | None):
             )
         universal = _lipo(r, daemon.bin, arch, daemon.name)
         if signing is not None:
-            run(f'codesign --force --options runtime --timestamp --sign "{signing}" "{universal}"')
+            run(
+                f'codesign --force --options runtime --timestamp --sign "{signing}" '
+                f'--identifier {daemon.identifier} "{universal}"'
+            )
         bare = f"dist/{daemon.artifact(f'macos-{arch}')}"
         shutil.copyfile(universal, bare)
         r.sign([bare])
