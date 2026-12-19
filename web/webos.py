@@ -261,9 +261,7 @@ def _splash(source: str, target: str, color: str):
 def _pack(app: Webos, *, dev: bool):
     url = None if app.packaged else app.url
     if not app.packaged and url is None:
-        bail(
-            "te.toml has no url in its [webos] table, the hosted app needs the address it loads"
-        )
+        bail("te.toml has no url in its [webos] table, the hosted app needs the address it loads")
     if not Path(app.icon).exists():
         bail(f"no icon at {app.icon}, set icon in the [webos] table of te.toml")
     folder = Path(f"target/webos/{app.name}")

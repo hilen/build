@@ -30,7 +30,8 @@ def engine_repo(app: Path) -> Path:
     if (app / _ENGINE_CRATE).is_file():
         return app
     found = next(
-        (d / "test-engine" for d in app.parents if (d / "test-engine" / _ENGINE_CRATE).is_file()), None
+        (d / "test-engine" for d in app.parents if (d / "test-engine" / _ENGINE_CRATE).is_file()),
+        None,
     )
     if found is None:
         bail(f"no test-engine repo found above {app}, name it with {_ENGINE_ENV}")
